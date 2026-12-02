@@ -24,12 +24,12 @@ Since every failing check jumps to the same "not registered" block, only those f
   <img src="images/2.png" width="70%" height="70%">
 </p>
 
-                          | RVA       | original          | patched            | what it was                     |
-                          |-----------|-------------------|--------------------|---------------------------------|
-                          | `0x229CC` | `74 6F`           | `90 90`            | `je`  — e-mail empty > fail     |
-                          | `0x229D1` | `74 6A`           | `90 90`            | `je`  — serial empty > fail     |
-                          | `0x229E0` | `83 F8 01 75 58`  | `B8 01 00 00 00`   | `cmp eax,1 ; jne` > `mov eax,1` |
-                          | `0x229EC` | `75 4F`           | `90 90`            | `jne` — tick mismatch > fail    |
+                   | RVA       | original          | patched            | what it was                     |
+                   |-----------|-------------------|--------------------|---------------------------------|
+                   | `0x229CC` | `74 6F`           | `90 90`            | `je`  — e-mail empty > fail     |
+                   | `0x229D1` | `74 6A`           | `90 90`            | `je`  — serial empty > fail     |
+                   | `0x229E0` | `83 F8 01 75 58`  | `B8 01 00 00 00`   | `cmp eax,1 ; jne` > `mov eax,1` |
+                   | `0x229EC` | `75 4F`           | `90 90`            | `jne` — tick mismatch > fail    |
         
 Eleven bytes in total, and the file on disk is never changed. The exe is started frozen, patched in memory, then resumed. This is needed because Voicemeeter re-checks its own exe at startup, so editing the file on disk makes it quit before the window shows up. (even with a fixed PE checksum) makes it quit before the window appears
 
